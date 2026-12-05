@@ -1,18 +1,512 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#111216" />
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <title>Project</title>
-</head>
+        <meta
+            name="description"
+            content="Learn CSS outline, outline-offset, borders, and accessible focus states through interactive examples."
+        />
 
-<body>
-    start
+        <title>CSS Outline Lab — Lesson 020</title>
 
-    <script src="./assets/js/main.js"></script>
-</body>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main-content">Skip to content</a>
+
+        <!-- APP HEADER -->
+        <header class="app-header">
+            <a class="brand" href="#" aria-label="Focus Lab home">
+                <span class="brand-mark">F.</span>
+                <span class="brand-name">FOCUS<span>LAB</span></span>
+            </a>
+
+            <div class="header-meta">
+                <span class="header-status">
+                    <span class="status-dot"></span>
+                    INTERACTIVE LESSON
+                </span>
+
+                <span class="lesson-number">CSS / 020</span>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main id="main-content" class="app-main">
+            <!-- INTRO -->
+            <section class="hero-section">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        <span class="eyebrow-line"></span>
+                        LESSON 020 / CSS VISUAL EFFECTS
+                    </div>
+
+                    <h1>
+                        Make your
+                        <span class="hero-highlight">focus</span>
+                        visible.
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore outlines, spacing, and keyboard focus. Learn how
+                        to create clear visual boundaries without changing an
+                        element's layout.
+                    </p>
+
+                    <div class="hero-tags">
+                        <span>OUTLINE</span>
+                        <span>OFFSET</span>
+                        <span>FOCUS STATES</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="focus-orbit orbit-one"></div>
+                    <div class="focus-orbit orbit-two"></div>
+
+                    <div class="focus-target">
+                        <span class="target-corner corner-top-left"></span>
+                        <span class="target-corner corner-top-right"></span>
+                        <span class="target-corner corner-bottom-left"></span>
+                        <span class="target-corner corner-bottom-right"></span>
+
+                        <span class="target-symbol">+</span>
+                        <span class="target-label">FOCUS</span>
+                    </div>
+
+                    <span class="visual-coordinate coordinate-one">X: 020</span>
+                    <span class="visual-coordinate coordinate-two"
+                        >STATE: ACTIVE</span
+                    >
+                </div>
+            </section>
+
+            <!-- LESSON NAVIGATION -->
+            <nav class="lesson-nav" aria-label="Lesson sections">
+                <a href="#outline-basics" class="lesson-nav-link active">
+                    <span>01</span> Outline
+                </a>
+
+                <a href="#offset-demo" class="lesson-nav-link">
+                    <span>02</span> Offset
+                </a>
+
+                <a href="#focus-demo" class="lesson-nav-link">
+                    <span>03</span> Focus
+                </a>
+
+                <a href="#playground" class="lesson-nav-link">
+                    <span>04</span> Playground
+                </a>
+            </nav>
+
+            <!-- 01: OUTLINE BASICS -->
+            <section id="outline-basics" class="lesson-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-index">01 / THE FUNDAMENTALS</span>
+                        <h2>Outline vs. Border</h2>
+                    </div>
+
+                    <p>They may look similar, but they behave differently.</p>
+                </div>
+
+                <div class="comparison-grid">
+                    <!-- BORDER -->
+                    <article class="comparison-card border-card">
+                        <div class="comparison-card-header">
+                            <span class="comparison-label">PROPERTY 01</span>
+                            <span class="comparison-number">A</span>
+                        </div>
+
+                        <h3>Border</h3>
+
+                        <p>
+                            A border is part of an element's box model. It can
+                            affect the element's dimensions.
+                        </p>
+
+                        <div class="comparison-stage">
+                            <div class="comparison-element border-example">
+                                BORDER
+                            </div>
+                        </div>
+
+                        <div class="code-label">CSS</div>
+
+                        <pre><code>.element {
+    border: 3px solid #a78bfa;
+}</code></pre>
+                    </article>
+
+                    <!-- OUTLINE -->
+                    <article class="comparison-card outline-card">
+                        <div class="comparison-card-header">
+                            <span class="comparison-label">PROPERTY 02</span>
+                            <span class="comparison-number">B</span>
+                        </div>
+
+                        <h3>Outline</h3>
+
+                        <p>
+                            An outline is drawn outside the border and does not
+                            take up layout space.
+                        </p>
+
+                        <div class="comparison-stage">
+                            <div class="comparison-element outline-example">
+                                OUTLINE
+                            </div>
+                        </div>
+
+                        <div class="code-label">CSS</div>
+
+                        <pre><code>.element {
+    outline: 3px solid #c4f45c;
+}</code></pre>
+                    </article>
+                </div>
+
+                <aside class="lesson-note">
+                    <span class="note-icon">i</span>
+                    <div>
+                        <strong>Key concept</strong>
+                        <p>
+                            Unlike borders, outlines do not occupy space and do
+                            not change the layout dimensions.
+                        </p>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- 02: OUTLINE OFFSET -->
+            <section id="offset-demo" class="lesson-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-index">02 / SPACING CONTROL</span>
+                        <h2>Outline Offset</h2>
+                    </div>
+
+                    <p>Move the outline away from or toward the element.</p>
+                </div>
+
+                <div class="offset-panel">
+                    <div class="offset-preview">
+                        <span class="preview-caption">LIVE PREVIEW</span>
+
+                        <div class="offset-object" id="offsetObject">
+                            <span>OFFSET</span>
+                        </div>
+
+                        <span class="offset-measurement">
+                            OUTLINE DISTANCE
+                        </span>
+                    </div>
+
+                    <div class="offset-information">
+                        <span class="control-overline">PROPERTY / 03</span>
+                        <h3>outline-offset</h3>
+
+                        <p>
+                            The offset property controls the distance between an
+                            element and its outline.
+                        </p>
+
+                        <div class="offset-scale">
+                            <span>NEGATIVE</span>
+                            <span>ZERO</span>
+                            <span>POSITIVE</span>
+                        </div>
+
+                        <div class="code-label">CSS</div>
+
+                        <pre><code>.element {
+    outline: 3px solid #c4f45c;
+    outline-offset: 8px;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 03: FOCUS STATES -->
+            <section id="focus-demo" class="lesson-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-index">03 / ACCESSIBILITY</span>
+                        <h2>Focus States</h2>
+                    </div>
+
+                    <p>Make interactive elements easier to navigate.</p>
+                </div>
+
+                <div class="focus-panel">
+                    <div class="focus-panel-info">
+                        <span class="control-overline">
+                            KEYBOARD INTERACTION
+                        </span>
+
+                        <h3>Try the Tab key</h3>
+
+                        <p>
+                            Use your keyboard to move between the controls.
+                            Notice how the focused element receives a visible
+                            outline.
+                        </p>
+
+                        <div class="keyboard-hint">
+                            <kbd>TAB</kbd>
+                            <span>Move forward</span>
+                        </div>
+
+                        <div class="keyboard-hint">
+                            <kbd>SHIFT</kbd>
+                            <span>+</span>
+                            <kbd>TAB</kbd>
+                            <span>Move backward</span>
+                        </div>
+                    </div>
+
+                    <div class="focus-controls">
+                        <span class="preview-caption">
+                            INTERACTIVE ELEMENTS
+                        </span>
+
+                        <button class="focus-demo-button" type="button">
+                            Primary action
+                        </button>
+
+                        <button
+                            class="focus-demo-button secondary"
+                            type="button"
+                        >
+                            Secondary action
+                        </button>
+
+                        <label class="focus-demo-label" for="focusDemoInput">
+                            Your name
+                        </label>
+
+                        <input
+                            id="focusDemoInput"
+                            class="focus-demo-input"
+                            type="text"
+                            placeholder="Type something..."
+                        />
+
+                        <a class="focus-demo-link" href="#playground">
+                            Explore the playground →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="accessibility-note">
+                    <span class="note-icon">!</span>
+
+                    <div>
+                        <strong>Accessibility matters</strong>
+                        <p>
+                            Never remove focus indicators without providing a
+                            clear alternative. Use <code>:focus-visible</code>
+                            to style keyboard focus intentionally.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04: PLAYGROUND -->
+            <section id="playground" class="lesson-section playground-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-index">04 / EXPERIMENT</span>
+                        <h2>Outline Playground</h2>
+                    </div>
+
+                    <p>Change the properties and see the result.</p>
+                </div>
+
+                <div class="playground-layout">
+                    <!-- PREVIEW -->
+                    <div class="playground-preview">
+                        <div class="playground-toolbar">
+                            <span class="preview-caption">LIVE COMPONENT</span>
+                            <span class="live-indicator">LIVE</span>
+                        </div>
+
+                        <div class="playground-stage">
+                            <button
+                                class="playground-element"
+                                id="playgroundElement"
+                                type="button"
+                            >
+                                <span class="playground-element-icon">✳</span>
+                                <span>Interactive element</span>
+                            </button>
+                        </div>
+
+                        <div class="preview-footer">
+                            <span>PREVIEW / 020</span>
+                            <span>TRY FOCUSING THE ELEMENT</span>
+                        </div>
+                    </div>
+
+                    <!-- CONTROLS -->
+                    <div class="playground-controls">
+                        <div class="controls-header">
+                            <span class="control-overline">CUSTOMIZE</span>
+                            <button
+                                class="reset-button"
+                                id="resetPlayground"
+                                type="button"
+                            >
+                                ↺ Reset
+                            </button>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="outlineStyle">Outline style</label>
+
+                            <select id="outlineStyle">
+                                <option value="solid">Solid</option>
+                                <option value="dashed">Dashed</option>
+                                <option value="dotted">Dotted</option>
+                                <option value="double">Double</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="outlineWidth">
+                                Outline width
+                                <output id="outlineWidthValue">3px</output>
+                            </label>
+
+                            <input
+                                id="outlineWidth"
+                                type="range"
+                                min="0"
+                                max="12"
+                                value="3"
+                            />
+                        </div>
+
+                        <div class="control-group">
+                            <label for="outlineOffset">
+                                Outline offset
+                                <output id="outlineOffsetValue">6px</output>
+                            </label>
+
+                            <input
+                                id="outlineOffset"
+                                type="range"
+                                min="-10"
+                                max="24"
+                                value="6"
+                            />
+                        </div>
+
+                        <div class="control-group">
+                            <label for="outlineColor">Outline color</label>
+
+                            <div class="color-control">
+                                <input
+                                    id="outlineColor"
+                                    type="color"
+                                    value="#c4f45c"
+                                />
+
+                                <span id="outlineColorValue">#C4F45C</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="outlineRadius">Border radius</label>
+
+                            <input
+                                id="outlineRadius"
+                                type="range"
+                                min="0"
+                                max="40"
+                                value="12"
+                            />
+
+                            <output id="outlineRadiusValue">12px</output>
+                        </div>
+
+                        <div class="playground-code">
+                            <div class="code-label">GENERATED CSS</div>
+
+                            <pre><code id="generatedCSS">.element {
+    outline: 3px solid #c4f45c;
+    outline-offset: 6px;
+    border-radius: 12px;
+}</code></pre>
+
+                            <button
+                                class="copy-code-button"
+                                id="copyGeneratedCSS"
+                                type="button"
+                            >
+                                COPY CSS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAKEAWAYS -->
+            <section class="takeaways-section">
+                <span class="section-index">LESSON SUMMARY</span>
+                <h2>Remember these three things.</h2>
+
+                <div class="takeaways-grid">
+                    <article class="takeaway-card">
+                        <span>01</span>
+                        <h3>Outline</h3>
+                        <p>
+                            Draws a visual boundary outside the element's
+                            border.
+                        </p>
+                    </article>
+
+                    <article class="takeaway-card">
+                        <span>02</span>
+                        <h3>Offset</h3>
+                        <p>
+                            Controls the distance between the outline and the
+                            element.
+                        </p>
+                    </article>
+
+                    <article class="takeaway-card">
+                        <span>03</span>
+                        <h3>Focus</h3>
+                        <p>
+                            Helps users understand which interactive element is
+                            currently selected.
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>FOCUS<span class="footer-accent">LAB</span> / CSS 020</span>
+            <span>LEARN BY EXPERIMENTING.</span>
+        </footer>
+
+        <script src="./assets/js/main.js" defer></script>
+    </body>
 </html>
